@@ -33,6 +33,16 @@
       </div>
     </form>
 
+    <details id="keyBox" style="margin-top:14px">
+      <summary id="keyLabel">Chave do Google</summary>
+      <form id="keyForm">
+        <div class="line">
+          <input id="key" type="password" placeholder="Cole aqui a chave da Places API" aria-label="Chave do Google" autocomplete="off" required style="flex:1">
+          <button class="go">Salvar chave</button>
+        </div>
+      </form>
+    </details>
+
     <div class="quota" id="quota">
       <div><small>Hoje</small><p><b id="dUsed">–</b> usadas · <b id="dLeft">–</b> restam</p><div class="bar"><i id="dBar"></i></div></div>
       <div><small>Mês</small><p><b id="mUsed">–</b> usadas · <b id="mLeft">–</b> restam</p><div class="bar"><i id="mBar"></i></div></div>

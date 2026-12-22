@@ -155,6 +155,17 @@ $('form').onsubmit = async e => {
   }
   busy = false; renderQuota();
 };
+function showKey(saved) {
+  $('keyLabel').textContent = saved ? 'Chave do Google: salva (trocar)' : 'Chave do Google: falta salvar';
+  $('keyBox').open = !saved;
+}
+$('keyForm').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    await api('key', { key: $('key').value.trim() });
+    $('key').value = ''; showKey(true); say('Chave salva.');
+  } catch (err) { say(err.message, 'bad'); }
+};
 $('source').onchange = renderQuota;
 $('print').onclick = () => print();
 
@@ -168,7 +179,8 @@ else {
     $('login').hidden = !!user; $('auth').hidden = !user;
     if (!user) return say('Entre para usar.');
     try {
-      quota = (await api('status')).quota;
+      const status = await api('status');
+      quota = status.quota; showKey(status.hasKey);
       $('nav').hidden = false; show('search'); say(''); renderQuota();
     } catch (e) { say(e.message, 'bad'); }
   });
