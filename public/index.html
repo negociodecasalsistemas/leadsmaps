@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Busca de Telefones</title>
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,6 +14,7 @@
       <button type="button" data-view="search" class="on">Buscar</button>
       <button type="button" data-view="saved">Salvos</button>
     </nav>
+    <button type="button" class="ghost" id="theme">Tema escuro</button>
     <button type="button" class="ghost" id="auth" hidden>Sair</button>
   </header>
   <h1>Encontre o <span>contato</span>.</h1>
@@ -49,7 +51,7 @@
     </div>
 
     <div id="report" hidden>
-      <div class="head"><h2 id="title"></h2><button type="button" class="ghost" id="print">Imprimir</button></div>
+      <div class="head"><h2 id="title"></h2><div class="actions"><button type="button" class="ghost" id="print">Gerar PDF</button><button type="button" class="ghost" id="csv">Baixar Excel</button></div></div>
       <p class="sub" id="subtitle"></p>
       <div class="tiles" id="tiles"></div>
       <div class="chips" id="chips"></div>
@@ -59,8 +61,9 @@
   </section>
 
   <section id="saved" hidden>
+    <div class="actions"><button type="button" class="ghost" id="printSaved">Gerar PDF dos salvos</button><button type="button" class="ghost" id="csvSaved">Baixar Excel dos salvos</button></div>
     <div id="savedList"></div>
-    <h2>Buscas recentes</h2>
+    <h2 id="histTitle">Buscas recentes</h2>
     <ul id="history"></ul>
   </section>
 

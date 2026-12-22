@@ -3,7 +3,33 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 
 const $ = id => document.getElementById(id);
 const STATUS = ['novo', 'contatado', 'interessado', 'cliente', 'descartado'];
-let auth, quota, report, filter = 'all', busy = false;
+let auth, quota, report, filter = 'all', busy = false, savedContacts = [];
+
+// Tema claro (padrão) ou escuro, lembrado neste navegador
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const themeLabel = () => { $('theme').textContent = isDark() ? 'Tema claro' : 'Tema escuro'; };
+$('theme').onclick = () => {
+  document.documentElement.dataset.theme = isDark() ? 'light' : 'dark';
+  try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch {}
+  themeLabel();
+};
+themeLabel();
+
+// Planilha que abre no Excel. Só OpenStreetMap: os termos do Google não permitem guardar os dados.
+function downloadCsv(list) {
+  if (!list.length) return say('Nada para exportar. A planilha só inclui contatos do OpenStreetMap.', 'warn');
+  const cell = v => {
+    let s = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // impede que um texto vire fórmula
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  const rows = [['Nome', 'Telefone', 'Endereço', 'Bairro', 'Site', 'Andamento', 'Anotação'],
+    ...list.map(c => [c.name, String(c.phone || '').replace(/^\+/, ''), c.address, c.hood, c.website, c.status, c.note])];
+  const blob = new Blob(['\ufeff' + rows.map(r => r.map(cell).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = el('a', { href: URL.createObjectURL(blob), download: `relatorio-${new Date().toLocaleDateString('sv')}.csv` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 
 // Cria elementos sempre com textContent (dados externos nunca viram HTML)
 function el(tag, props = {}, ...kids) {
@@ -106,6 +132,7 @@ async function loadSaved() {
   say('Carregando salvos…');
   try {
     const { contacts, history } = await api('saved');
+    savedContacts = contacts;
     $('savedList').replaceChildren(el('h2', { textContent: `${contacts.length} contatos salvos` }), ...contacts.map(c => {
       if (c.source === 'osm') return card({ ...c, seen: false });
       // Google: só o identificador fica guardado; os dados abrem no Maps, sem custo
@@ -179,7 +206,9 @@ $('keyForm').onsubmit = async e => {
   } catch (err) { say(err.message, 'bad'); }
 };
 $('source').onchange = renderQuota;
-$('print').onclick = () => print();
+$('print').onclick = $('printSaved').onclick = () => print();
+$('csv').onclick = () => downloadCsv(report.source === 'osm' ? report.results.filter(FILTERS[filter][1]) : []);
+$('csvSaved').onclick = () => downloadCsv(savedContacts.filter(c => c.source === 'osm'));
 
 const config = await fetch('/api/config').then(r => r.json()).catch(() => ({ error: 'Sem conexão com o servidor.' }));
 if (config.error) say(config.error, 'bad');
