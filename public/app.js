@@ -140,16 +140,28 @@ $('nav').onclick = e => {
 $('form').onsubmit = async e => {
   e.preventDefault();
   if (busy) return;
-  busy = true; renderQuota(); say('');
+  busy = true; renderQuota();
+  // Barra animada e contador, para mostrar que a busca continua
+  const start = Date.now();
+  const slow = $('source').value === 'osm' ? ' O OpenStreetMap pode demorar.' : '';
+  const progress = () => {
+    say(`Buscando há ${Math.round((Date.now() - start) / 1000)}s. Aguarde.${slow}`);
+    $('msg').append(el('br'), el('progress', { ariaLabel: 'Buscando' }));
+  };
+  progress();
+  const bar = $('msg').querySelector('progress');
+  const timer = setInterval(() => { progress(); $('msg').querySelector('progress').replaceWith(bar); }, 1000);
   try {
     const q = $('q').value.trim(), region = $('region').value.trim();
     report = await api('search', { q, region, source: $('source').value, pages: +$('pages').value });
+    clearInterval(timer);
     quota = report.quota; filter = 'all';
     $('title').textContent = q;
     $('subtitle').textContent = `${report.regionName || 'Sem região definida'} · ${new Date().toLocaleString('pt-BR')}`;
     renderReport();
     say(report.warning || (report.results.length ? 'Busca salva.' : 'Nenhum contato com telefone. Tente outro termo ou região.'), report.warning ? 'warn' : '');
   } catch (err) {
+    clearInterval(timer);
     say(err.message, 'bad');
     api('status').then(d => { quota = d.quota; renderQuota(); }).catch(() => {});
   }
