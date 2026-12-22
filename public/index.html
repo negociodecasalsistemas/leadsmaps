@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Busca de Telefones</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <nav id="nav" hidden>
+      <button type="button" data-view="search" class="on">Buscar</button>
+      <button type="button" data-view="saved">Salvos</button>
+    </nav>
+    <button type="button" class="ghost" id="auth" hidden>Sair</button>
+  </header>
+  <h1>Encontre o <span>contato</span>.</h1>
+  <p id="msg" role="status">Carregando…</p>
+  <button type="button" class="go center" id="login" hidden>Entrar com Google</button>
+
+  <section id="search" hidden>
+    <form id="form">
+      <input id="q" placeholder="O que você procura? Ex.: dentistas" aria-label="O que buscar" autocomplete="off" required maxlength="120">
+      <input id="region" placeholder="Região. Ex.: Tatuapé, São Paulo, SP" aria-label="Região" maxlength="120">
+      <div class="line">
+        <select id="source" aria-label="Fonte">
+          <option value="google">Google Maps (mais completo)</option>
+          <option value="osm">OpenStreetMap (salva tudo, sem cota do Google)</option>
+        </select>
+        <select id="pages" aria-label="Quantidade"></select>
+        <button class="go" id="go">Buscar</button>
+      </div>
+    </form>
+
+    <div class="quota" id="quota">
+      <div><small>Hoje</small><p><b id="dUsed">–</b> usadas · <b id="dLeft">–</b> restam</p><div class="bar"><i id="dBar"></i></div></div>
+      <div><small>Mês</small><p><b id="mUsed">–</b> usadas · <b id="mLeft">–</b> restam</p><div class="bar"><i id="mBar"></i></div></div>
+    </div>
+
+    <div id="report" hidden>
+      <div class="head"><h2 id="title"></h2><button type="button" class="ghost" id="print">Imprimir</button></div>
+      <p class="sub" id="subtitle"></p>
+      <div class="tiles" id="tiles"></div>
+      <div class="chips" id="chips"></div>
+      <div id="list"></div>
+      <p class="attr" id="attr"></p>
+    </div>
+  </section>
+
+  <section id="saved" hidden>
+    <div id="savedList"></div>
+    <h2>Buscas recentes</h2>
+    <ul id="history"></ul>
+  </section>
+
+  <footer><a href="privacidade.html">Privacidade e termos</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

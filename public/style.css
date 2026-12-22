@@ -1,0 +1,55 @@
+:root{--bg:#07080c;--card:#10121a;--line:#ffffff14;--txt:#f2f3f7;--mut:#8b90a0;--a:#7c6cff;--b:#35d6c0;--warn:#ffb454;--bad:#ff6b7a}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100vh;background:radial-gradient(700px 420px at 50% -80px,#7c6cff30,transparent 70%),var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;padding:24px 18px 48px}
+main{max-width:800px;margin:0 auto}
+header{display:flex;justify-content:space-between;min-height:36px}
+nav{display:flex;gap:4px}
+nav button{color:var(--mut);padding:6px 14px;border-radius:99px}
+nav button.on{background:#ffffff10;color:var(--txt)}
+#auth{margin-left:auto}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--b)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.ghost{color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+h1{text-align:center;font-size:clamp(28px,6vw,44px);letter-spacing:-.035em;font-weight:650;margin:36px 0 12px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:20px;letter-spacing:-.02em}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:26px 0 8px}
+#msg{text-align:center;min-height:24px;margin:0 0 16px;color:var(--mut);font-size:14px}
+#msg.warn{color:var(--warn)}#msg.bad{color:var(--bad)}
+.center{display:block;margin:0 auto}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 20px 60px #0008}
+input,select,textarea{background:#ffffff0a;border:1px solid transparent;border-radius:12px;padding:11px 12px;min-width:0}
+option{background:var(--card)}
+.line{display:flex;gap:8px;flex-wrap:wrap}.line select{flex:1}
+.go{background:linear-gradient(120deg,var(--a),#5a8cff);border-radius:12px;padding:11px 26px;font-weight:600}
+.go:disabled{background:#ffffff12;color:var(--mut);cursor:not-allowed}
+.quota{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#0b0d13f2;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:16px 0 26px}
+.quota small{color:var(--mut)}
+.bar{height:5px;background:#ffffff10;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .4s}
+.bar i.warn{background:var(--warn)}.bar i.bad{background:var(--bad)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sub{color:var(--mut);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:26px;letter-spacing:-.03em}.tile small{color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:13px;color:var(--mut)}
+.chips button.on{border-color:var(--a);color:var(--txt);background:#7c6cff25}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top strong{overflow-wrap:anywhere}
+.tel{font-variant-numeric:tabular-nums;text-decoration:none;color:var(--txt);white-space:nowrap}
+.info{color:var(--mut);font-size:13px;margin-top:3px;display:flex;gap:12px;flex-wrap:wrap}
+.crm{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.crm select,.crm input{font-size:13px;padding:7px 10px}.crm input{flex:1;min-width:160px}
+ul{list-style:none;padding:0;margin-top:8px}
+li{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+li small{color:var(--mut)}
+.attr{text-align:right;color:var(--mut);font-size:12px;margin-top:10px}
+footer{text-align:center;margin-top:40px;font-size:12px}footer a{color:var(--mut)}
+@media(max-width:600px){.tiles{grid-template-columns:1fr 1fr}.quota{gap:12px;padding:12px;font-size:13px}.line>*{flex:1 1 100%}}
+@media print{body{background:#fff;color:#000;padding:0}header,h1,form,.quota,.chips,#print,#msg,footer,.crm select{display:none!important}.card,.tile{background:#fff;border-color:#ccc;break-inside:avoid}.tel,a{color:#000}}
