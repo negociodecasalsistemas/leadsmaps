@@ -1,0 +1,8 @@
+{
+  "name": "busca-telefones",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "test": "node --test" },
+  "dependencies": { "firebase-admin": "^14.7.0" }
+}
